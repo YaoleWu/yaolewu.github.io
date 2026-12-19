@@ -23,8 +23,8 @@
   <header>
     <a href="#top" class="logo" aria-label="wuyaole, home"><img src="mark.svg" alt="" width="50" height="40"></a>
     <nav aria-label="Main">
-      <a href="#projects">Projects</a>
       <a href="#contributions">Contributions</a>
+      <a href="#projects">Project</a>
       <a href="#contact">Contact</a>
       <a id="translate" href="zh/" lang="zh-CN" hreflang="zh-CN"><svg aria-hidden="true" class="icon"><use href="icons.svg#globe"/></svg>中文</a>
     </nav>
@@ -34,41 +34,14 @@
       <div>
         <p class="location"><svg aria-hidden="true" class="icon"><use href="icons.svg#pin"/></svg> Beijing, China <span aria-hidden="true">/</span> <span id="clock">UTC+8</span></p>
         <h1>wuyaole<span>.</span></h1>
-        <p class="lead">I work on <strong>LLM serving</strong> and <strong>multimodal inference</strong>. I also build tools that help coding agents trace answers back to code and conversations.</p>
+        <p class="lead">I work on <strong>LLM serving</strong> and <strong>multimodal inference</strong>. I also build tools that help coding agents cite the code behind their answers.</p>
         <div class="actions">
           <a class="primary" href="https://github.com/YaoleWu"><svg aria-hidden="true" class="icon"><use href="icons.svg#github"/></svg>GitHub <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
-          <a class="more" href="#projects">View projects <svg aria-hidden="true" class="icon"><use href="icons.svg#down"/></svg></a>
+          <a class="more" href="#contributions">View my work <svg aria-hidden="true" class="icon"><use href="icons.svg#down"/></svg></a>
         </div>
       </div>
       <img class="portrait" src="desk.webp" width="1536" height="1024" fetchpriority="high" alt="At my desk with a sleeping cat and the Beijing skyline behind us.">
     </div>
-
-    <section id="projects" aria-labelledby="project-title">
-      <div class="section-title">
-        <h2 id="project-title">Selected projects</h2>
-        <a class="more" href="https://github.com/YaoleWu?tab=repositories&amp;type=source">All projects <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
-      </div>
-      <div class="projects">
-        <a class="project" href="https://github.com/YaoleWu/repository-memory">
-          <svg aria-hidden="true" class="drawing"><use href="icons.svg#memory"/></svg>
-          <h3>Repository Memory <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></h3>
-          <p>Search a Git repository from a CLI or MCP client. Follow each citation to the commit, file and lines behind it.</p>
-          <span class="language python">Python</span>
-        </a>
-        <a class="project" href="https://github.com/YaoleWu/dsh-session-search-pro">
-          <svg aria-hidden="true" class="drawing"><use href="icons.svg#search"/></svg>
-          <h3>Session Search Pro <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></h3>
-          <p>Recover a decision from a past or live DeepSeek Harness session and read the original exchange in context.</p>
-          <span class="language javascript">JavaScript</span>
-        </a>
-        <a class="project" href="https://github.com/YaoleWu/dsh-ops-kit">
-          <svg aria-hidden="true" class="drawing"><use href="icons.svg#kit"/></svg>
-          <h3>DSH Ops Kit <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></h3>
-          <p>Plan benchmark runs, find project notes and catch packaging errors before releasing a DeepSeek Harness plugin.</p>
-          <span class="language typescript">TypeScript</span>
-        </a>
-      </div>
-    </section>
 
     <section id="contributions" aria-labelledby="merged-title">
       <div class="section-title">
@@ -111,6 +84,16 @@
           </details>
           <a class="more" href="https://github.com/kvcache-ai/Mooncake/pull/5698" aria-label="Mooncake PR #5698">#5698 <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
         </div>
+      </div>
+    </section>
+
+    <section id="projects" class="project" aria-labelledby="project-title">
+      <svg aria-hidden="true" class="drawing"><use href="icons.svg#memory"/></svg>
+      <h2 id="project-title">Repository Memory</h2>
+      <p>Search a Git repository from the command line or over MCP. Each citation takes you to the commit, file and lines a coding agent used to answer your question.</p>
+      <div class="project-links">
+        <a class="more" href="https://github.com/YaoleWu/repository-memory">Source code <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
+        <a class="more" href="https://github.com/YaoleWu/repository-memory/blob/main/docs/quickstart.md">Quickstart <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
       </div>
     </section>
   </main>

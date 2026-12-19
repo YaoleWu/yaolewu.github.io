@@ -2,7 +2,7 @@
 
 [English](https://yaolewu.github.io/) · [简体中文](https://yaolewu.github.io/zh/) · [GitHub profile](https://github.com/YaoleWu)
 
-My personal site collects tools for coding agents and a few of my merged contributions to inference systems. Expand an entry to read the problem it solves, or follow the PR number to the upstream discussion.
+My personal site features selected contributions to inference systems and [Repository Memory](https://github.com/YaoleWu/repository-memory). Expand an entry to read the problem it solves, or follow the PR number to the upstream discussion.
 
 ## Local preview
 
