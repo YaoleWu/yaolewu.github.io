@@ -124,6 +124,50 @@ h2 {
 :lang(zh-CN) h2 { letter-spacing: -.02em; }
 .section-title { flex-wrap: wrap; column-gap: .8rem; margin-block-end: 1.75rem; }
 .section-title .more { color: var(--blue); font-size: .915rem; }
+.section-title p, .source span { color: var(--muted); font-size: .825rem; }
+.benchmarks {
+  --gutter: clamp(1.2rem, 2.65vw, 2.2rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: calc(2 * var(--gutter));
+}
+.benchmarks article {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+}
+.benchmarks article + article {
+  border-inline-start: 1px solid var(--line);
+  margin-inline-start: calc(-1 * var(--gutter));
+  padding-inline-start: var(--gutter);
+}
+.source { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.source .more { font-size: 1rem; gap: .35rem; }
+.source .icon { color: var(--blue); }
+.benchmarks h3 {
+  font-size: 1.13rem;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  margin: .65rem 0 .55rem;
+  text-wrap: balance;
+}
+.benchmarks h3 span {
+  display: block;
+  font-size: clamp(2.1rem, 1rem + 2.55vw, 3.1rem);
+  line-height: 1.1;
+  letter-spacing: -.018em;
+  color: var(--blue);
+  margin-block-end: .65rem;
+}
+.benchmarks p { color: var(--text); font-size: .965rem; text-wrap: pretty; }
+.benchmarks summary {
+  grid-template-columns: 1.25rem 1fr;
+  margin-block-start: .4rem;
+  font-size: .9rem;
+  font-weight: 550;
+}
+.benchmarks details a { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
+:lang(zh-CN) .benchmarks p { line-height: 1.8; }
 .project {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -219,6 +263,7 @@ footer p { margin-block: .7rem .4rem; }
 }
 @media (max-width: 56rem) {
   .actions { gap: 1.1rem; }
+  .source .more { font-size: .9rem; }
   .work { --name: 7.3rem; --indent: 1.5rem; }
   .project p { font-size: .95rem; }
 }
@@ -226,6 +271,7 @@ footer p { margin-block: .7rem .4rem; }
   header { min-block-size: 4.6rem; }
   .logo img { inline-size: 2.55rem; block-size: auto; }
   nav { gap: clamp(.75rem, 3.9vw, 1.5rem); font-size: .9rem; }
+  nav a[href="#performance"] { display: none; }
   #translate::before { display: none; }
   .intro { grid-template-columns: 1fr; gap: 1.6rem; padding-block: 2.75rem 2rem; }
   h1 { font-size: clamp(3.55rem, 1.3rem + 12vw, 6rem); }
@@ -234,12 +280,23 @@ footer p { margin-block: .7rem .4rem; }
   .actions { margin-block-start: 1.5rem; gap: 1.6rem; }
   section,footer { padding-block: 1.9rem 2.2rem; }
   .section-title { margin-block-end: .8rem; }
+  .benchmarks { display: block; }
+  .benchmarks article { display: block; }
+  .benchmarks article + article {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--line);
+    margin: 1rem 0 0;
+    padding: 1rem 0 0;
+  }
+  .benchmarks h3 { margin-block-start: .25rem; }
+  .benchmarks h3 span { font-size: 2.5rem; margin-block-end: .4rem; }
+  .source .more { font-size: 1rem; }
   .project { column-gap: .85rem; padding-block-end: 1.75rem; }
   .drawing { grid-row: 1; inline-size: 3rem; block-size: 2.5rem; }
   .project p, .project-links { grid-column: 1 / -1; }
   .change { grid-template-columns: 1fr 4.9rem; position: relative; }
-  summary { display: block; padding-inline-start: var(--indent); }
-  summary::before { position: absolute; inset-inline-start: .1rem; inset-block-start: 1.72rem; }
+  .change summary { display: block; padding-inline-start: var(--indent); }
+  .change summary::before { position: absolute; inset-inline-start: .1rem; inset-block-start: 1.72rem; }
   summary strong { display: block; line-height: 2.75rem; }
   summary span, .change p { display: block; margin-inline-end: -5.9rem; padding-block-end: .5rem; }
   .change p { margin-inline-start: var(--indent); font-size: .94rem; }

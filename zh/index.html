@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>wuyaole · 推理系统与智能体工具</title>
-  <meta name="description" content="wuyaole 的个人主页。介绍编程助手工具，以及我在 vLLM、SGLang、FlashInfer、FastVideo 和 Mooncake 的开源贡献。">
+  <meta name="description" content="wuyaole 的推理优化实测与开源贡献，涵盖 FlashInfer FP8 解码、vLLM 图文向量服务、SGLang 长提示词打分和个人项目 Repository Memory。">
   <link rel="canonical" href="https://yaolewu.github.io/zh/">
   <link rel="alternate" hreflang="en" href="https://yaolewu.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://yaolewu.github.io/zh/">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yaolewu.github.io/zh/">
   <meta property="og:title" content="wuyaole · 推理系统与智能体工具">
-  <meta property="og:description" content="wuyaole 的个人主页。介绍编程助手工具，以及我在 vLLM、SGLang、FlashInfer、FastVideo 和 Mooncake 的开源贡献。">
+  <meta property="og:description" content="wuyaole 的推理优化实测与开源贡献，涵盖 FlashInfer FP8 解码、vLLM 图文向量服务、SGLang 长提示词打分和个人项目 Repository Memory。">
   <meta property="og:image" content="https://yaolewu.github.io/desk.webp">
   <meta property="og:image:alt" content="一人一猫，窗外是北京的天际线">
   <script src="../site.js" defer></script>
@@ -23,6 +23,7 @@
   <header>
     <a href="#top" class="logo" aria-label="wuyaole 首页"><img src="../mark.svg" alt="" width="50" height="40"></a>
     <nav aria-label="主导航">
+      <a href="#performance">性能实测</a>
       <a href="#contributions">开源贡献</a>
       <a href="#projects">个人项目</a>
       <a href="#contact">联系</a>
@@ -37,11 +38,56 @@
         <p class="lead">我做<strong>大模型推理优化</strong>，关注缓存复用和多模态推理。我也为编程助手开发工具，让它们能在回答中引用具体的代码和提交记录。</p>
         <div class="actions">
           <a class="primary" href="https://github.com/YaoleWu"><svg aria-hidden="true" class="icon"><use href="../icons.svg#github"/></svg>GitHub <svg aria-hidden="true" class="icon"><use href="../icons.svg#arrow"/></svg></a>
-          <a class="more" href="#contributions">查看开源贡献 <svg aria-hidden="true" class="icon"><use href="../icons.svg#down"/></svg></a>
+          <a class="more" href="#performance">查看性能实测 <svg aria-hidden="true" class="icon"><use href="../icons.svg#down"/></svg></a>
         </div>
       </div>
       <img class="portrait" src="../desk.webp" width="1536" height="1024" fetchpriority="high" alt="我坐在电脑前，猫趴在书上熟睡，背后是北京的天际线。">
     </div>
+
+    <section id="performance" aria-labelledby="performance-title">
+      <div class="section-title">
+        <h2 id="performance-title">推理优化实测</h2>
+        <p>PR 状态截至 <time datetime="2026-12-20">2026 年 12 月 20 日</time></p>
+      </div>
+      <div class="benchmarks">
+        <article>
+          <div class="source">
+            <a class="more" href="https://github.com/flashinfer-ai/flashinfer/pull/10163">FlashInfer #10163 <svg aria-hidden="true" class="icon"><use href="../icons.svg#arrow"/></svg></a>
+            <span>已合并</span>
+          </div>
+          <h3><span>1.06–1.11×</span> FP8 MQA 解码算子加速比</h3>
+          <p>我为 RTX PRO 5000 上的四组解码配置优化了内核选择。其中一组的批量大小为 256，算子耗时从 209.08 降至 188.47 微秒。</p>
+          <details>
+            <summary>计时方法与正确性</summary>
+            <p>我在 L2 冷缓存下重放 CUDA Graph，只计实验性分页 MQA 算子的耗时。两版的有效 logits 逐位一致。<a href="https://github.com/flashinfer-ai/flashinfer/pull/9778">#9778 在 11 月 25 日的复测</a>与最终合入的 #10163 使用了同一份路由表。</p>
+          </details>
+        </article>
+        <article>
+          <div class="source">
+            <a class="more" href="https://github.com/vllm-project/vllm/pull/75828">vLLM #75828 <svg aria-hidden="true" class="icon"><use href="../icons.svg#arrow"/></svg></a>
+            <span>未合并</span>
+          </div>
+          <h3><span>+31.6%</span> CLIP 图文向量服务吞吐</h3>
+          <p>我让服务并行预处理不同请求的图片。32 个客户端混合发送图片和文本时，服务每秒处理的请求从 356.6 个增加到 469.2 个。</p>
+          <details>
+            <summary>测试负载与尾延迟</summary>
+            <p>单张 RTX PRO 5000 运行 FP16 的 CLIP ViT-B/32。每版服务独立启动两次，共处理 16,000 个 Flickr8k 请求。P95 从 102.97 降至 76.30 毫秒，P99.9 从 152.78 升至 361.61 毫秒。单客户端仅发图片时，吞吐下降 3.4%。</p>
+          </details>
+        </article>
+        <article>
+          <div class="source">
+            <a class="more" href="https://github.com/sgl-project/sglang/pull/52075">SGLang #52075 <svg aria-hidden="true" class="icon"><use href="../icons.svg#arrow"/></svg></a>
+            <span>未合并</span>
+          </div>
+          <h3><span>+20.53%</span> 长提示词打分吞吐</h3>
+          <p>我把预填充阶段的索引计算按查询行分给 8 张 H20。DeepSeek V4.1 Flash 的打分吞吐从 8,742.4 提升至 10,536.8 token/s。</p>
+          <details>
+            <summary>普通生成与打分精度</summary>
+            <p>两版都开启了分片选项，各测 21 个打分请求。另两组普通生成测试的总吞吐分别提升 0.62% 和 0.015%。打分测试生成的 token ID 全部一致，但抽查的 1,323 个输入位置中，有 7 个的对数概率相差超过 1。<a href="https://github.com/sgl-project/sglang/pull/52075#issuecomment-7068014438">后续交叉复测</a>也观察到了分数差异。</p>
+          </details>
+        </article>
+      </div>
+    </section>
 
     <section id="contributions" aria-labelledby="merged-title">
       <div class="section-title">

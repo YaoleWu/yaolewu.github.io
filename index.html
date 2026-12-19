@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>wuyaole · Inference systems &amp; agent tools</title>
-  <meta name="description" content="Open source projects by wuyaole, from Git-backed search for coding agents to contributions to vLLM, SGLang, FlashInfer, FastVideo and Mooncake.">
+  <meta name="description" content="Inference benchmarks and open source work by wuyaole. Explore FP8 decode in FlashInfer, CLIP serving in vLLM, prompt scoring in SGLang and Repository Memory.">
   <link rel="canonical" href="https://yaolewu.github.io/">
   <link rel="alternate" hreflang="en" href="https://yaolewu.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://yaolewu.github.io/zh/">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yaolewu.github.io/">
   <meta property="og:title" content="wuyaole · Inference systems &amp; agent tools">
-  <meta property="og:description" content="Open source projects by wuyaole, from Git-backed search for coding agents to contributions to vLLM, SGLang, FlashInfer, FastVideo and Mooncake.">
+  <meta property="og:description" content="Inference benchmarks and open source work by wuyaole. Explore FP8 decode in FlashInfer, CLIP serving in vLLM, prompt scoring in SGLang and Repository Memory.">
   <meta property="og:image" content="https://yaolewu.github.io/desk.webp">
   <meta property="og:image:alt" content="A programmer and a sleeping cat against the Beijing skyline">
   <script src="site.js" defer></script>
@@ -23,6 +23,7 @@
   <header>
     <a href="#top" class="logo" aria-label="wuyaole, home"><img src="mark.svg" alt="" width="50" height="40"></a>
     <nav aria-label="Main">
+      <a href="#performance">Benchmarks</a>
       <a href="#contributions">Contributions</a>
       <a href="#projects">Project</a>
       <a href="#contact">Contact</a>
@@ -37,11 +38,56 @@
         <p class="lead">I work on <strong>LLM serving</strong> and <strong>multimodal inference</strong>. I also build tools that help coding agents cite the code behind their answers.</p>
         <div class="actions">
           <a class="primary" href="https://github.com/YaoleWu"><svg aria-hidden="true" class="icon"><use href="icons.svg#github"/></svg>GitHub <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
-          <a class="more" href="#contributions">View my work <svg aria-hidden="true" class="icon"><use href="icons.svg#down"/></svg></a>
+          <a class="more" href="#performance">See benchmarks <svg aria-hidden="true" class="icon"><use href="icons.svg#down"/></svg></a>
         </div>
       </div>
       <img class="portrait" src="desk.webp" width="1536" height="1024" fetchpriority="high" alt="At my desk with a sleeping cat and the Beijing skyline behind us.">
     </div>
+
+    <section id="performance" aria-labelledby="performance-title">
+      <div class="section-title">
+        <h2 id="performance-title">Inference benchmarks</h2>
+        <p>PR status as of <time datetime="2026-12-20">Dec 20, 2026</time></p>
+      </div>
+      <div class="benchmarks">
+        <article>
+          <div class="source">
+            <a class="more" href="https://github.com/flashinfer-ai/flashinfer/pull/10163">FlashInfer #10163 <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
+            <span>Merged</span>
+          </div>
+          <h3><span>1.06–1.11×</span> FP8 MQA decode speedup</h3>
+          <p>I tuned kernel selection for four decode shapes on an RTX PRO 5000. For one shape with batch size 256, latency fell from 209.08 to 188.47 µs.</p>
+          <details>
+            <summary>Timing and correctness</summary>
+            <p>I timed the experimental paged MQA operator with cold L2 and CUDA Graph replay. Valid logits matched bit for bit. The <a href="https://github.com/flashinfer-ai/flashinfer/pull/9778">Nov 25 stock dispatch tests in #9778</a> used the routing table that landed in #10163.</p>
+          </details>
+        </article>
+        <article>
+          <div class="source">
+            <a class="more" href="https://github.com/vllm-project/vllm/pull/75828">vLLM #75828 <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
+            <span>Open</span>
+          </div>
+          <h3><span>+31.6%</span> CLIP embedding throughput</h3>
+          <p>I overlapped image preparation across requests. With 32 clients sending images and captions, throughput rose from 356.6 to 469.2 requests/s.</p>
+          <details>
+            <summary>Workload and tail latency</summary>
+            <p>CLIP ViT-B/32 ran in FP16 on one RTX PRO 5000. Each version served 16,000 Flickr8k requests over two starts. P95 fell from 102.97 to 76.30 ms, while P99.9 rose from 152.78 to 361.61 ms. With one client sending only images, throughput fell 3.4%.</p>
+          </details>
+        </article>
+        <article>
+          <div class="source">
+            <a class="more" href="https://github.com/sgl-project/sglang/pull/52075">SGLang #52075 <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
+            <span>Open</span>
+          </div>
+          <h3><span>+20.53%</span> Long-prompt scoring throughput</h3>
+          <p>I split the prefill indexer’s query rows across eight H20 GPUs. DeepSeek V4.1 Flash went from scoring 8,742.4 to 10,536.8 prompt tokens/s.</p>
+          <details>
+            <summary>Generation and accuracy</summary>
+            <p>Both versions had sharding enabled and scored 21 requests each. Output token IDs matched, but 7 of 1,323 sampled input log probabilities differed by more than 1.0. <a href="https://github.com/sgl-project/sglang/pull/52075#issuecomment-7068014438">Follow-up tests</a> also found score differences. In two separate generation tests, total throughput rose 0.62% and 0.015%.</p>
+          </details>
+        </article>
+      </div>
+    </section>
 
     <section id="contributions" aria-labelledby="merged-title">
       <div class="section-title">
