@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wuyaole · Inference systems &amp; agent tools</title>
+  <meta name="description" content="Open source projects by wuyaole, from Git-backed search for coding agents to contributions to vLLM, SGLang, FlashInfer, FastVideo and Mooncake.">
+  <link rel="canonical" href="https://yaolewu.github.io/">
+  <link rel="alternate" hreflang="en" href="https://yaolewu.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://yaolewu.github.io/zh/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yaolewu.github.io/">
+  <meta property="og:title" content="wuyaole · Inference systems &amp; agent tools">
+  <meta property="og:description" content="Open source projects by wuyaole, from Git-backed search for coding agents to contributions to vLLM, SGLang, FlashInfer, FastVideo and Mooncake.">
+  <meta property="og:image" content="https://yaolewu.github.io/desk.webp">
+  <meta property="og:image:alt" content="A programmer and a sleeping cat against the Beijing skyline">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a href="#top" class="logo" aria-label="wuyaole, home"><img src="mark.svg" alt="" width="50" height="40"></a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#contributions">Contributions</a>
+      <a href="#contact">Contact</a>
+      <a id="translate" href="zh/" lang="zh-CN" hreflang="zh-CN"><svg aria-hidden="true" class="icon"><use href="icons.svg#globe"/></svg>中文</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="intro">
+      <div>
+        <p class="location"><svg aria-hidden="true" class="icon"><use href="icons.svg#pin"/></svg> Beijing, China <span aria-hidden="true">/</span> <span id="clock">UTC+8</span></p>
+        <h1>wuyaole<span>.</span></h1>
+        <p class="lead">I work on <strong>LLM serving</strong> and <strong>multimodal inference</strong>. I also build tools that help coding agents trace answers back to code and conversations.</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/YaoleWu"><svg aria-hidden="true" class="icon"><use href="icons.svg#github"/></svg>GitHub <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
+          <a class="more" href="#projects">View projects <svg aria-hidden="true" class="icon"><use href="icons.svg#down"/></svg></a>
+        </div>
+      </div>
+      <img class="portrait" src="desk.webp" width="1536" height="1024" fetchpriority="high" alt="At my desk with a sleeping cat and the Beijing skyline behind us.">
+    </div>
+
+    <section id="projects" aria-labelledby="project-title">
+      <div class="section-title">
+        <h2 id="project-title">Selected projects</h2>
+        <a class="more" href="https://github.com/YaoleWu?tab=repositories&amp;type=source">All projects <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
+      </div>
+      <div class="projects">
+        <a class="project" href="https://github.com/YaoleWu/repository-memory">
+          <svg aria-hidden="true" class="drawing"><use href="icons.svg#memory"/></svg>
+          <h3>Repository Memory <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></h3>
+          <p>Search a Git repository from a CLI or MCP client. Follow each citation to the commit, file and lines behind it.</p>
+          <span class="language python">Python</span>
+        </a>
+        <a class="project" href="https://github.com/YaoleWu/dsh-session-search-pro">
+          <svg aria-hidden="true" class="drawing"><use href="icons.svg#search"/></svg>
+          <h3>Session Search Pro <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></h3>
+          <p>Recover a decision from a past or live DeepSeek Harness session and read the original exchange in context.</p>
+          <span class="language javascript">JavaScript</span>
+        </a>
+        <a class="project" href="https://github.com/YaoleWu/dsh-ops-kit">
+          <svg aria-hidden="true" class="drawing"><use href="icons.svg#kit"/></svg>
+          <h3>DSH Ops Kit <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></h3>
+          <p>Plan benchmark runs, find project notes and catch packaging errors before releasing a DeepSeek Harness plugin.</p>
+          <span class="language typescript">TypeScript</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="contributions" aria-labelledby="merged-title">
+      <div class="section-title">
+        <h2 id="merged-title">Merged contributions</h2>
+        <a class="more" href="https://github.com/search?q=is%3Apr+author%3AYaoleWu+is%3Apublic+is%3Amerged+-user%3AYaoleWu&amp;type=pullrequests">All merged PRs <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
+      </div>
+      <div class="work">
+        <div class="change">
+          <details>
+            <summary><strong>SGLang</strong><span>Trace how many cached tokens a request actually reuses</span></summary>
+            <p>A storage hit can be larger than the prefix that fits on the GPU. I added a HiCache trace event at prefill admission so the hit count, reused tokens and capacity limit appear together.</p>
+          </details>
+          <a class="more" href="https://github.com/sgl-project/sglang/pull/54682" aria-label="SGLang PR #54682">#54682 <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
+        </div>
+        <div class="change">
+          <details>
+            <summary><strong>FlashInfer</strong><span>Match FP8 tuning choices across GPUs</span></summary>
+            <p>Two GPUs can report different descriptor bytes for the same cuBLASLt algorithm. Comparing documented configuration fields lets the ranks agree on a candidate before profiling.</p>
+          </details>
+          <a class="more" href="https://github.com/flashinfer-ai/flashinfer/pull/10408" aria-label="FlashInfer PR #10408">#10408 <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
+        </div>
+        <div class="change">
+          <details>
+            <summary><strong>vLLM</strong><span>Fix LoRA row mapping for LLaVA image batches</span></summary>
+            <p>CLIP processes one extra classification token per image before feature selection. Ten images yield 5,760 selected embeddings but require 5,770 rows in the vision tower. The LoRA mapping now accounts for those extra rows.</p>
+          </details>
+          <a class="more" href="https://github.com/vllm-project/vllm/pull/61799" aria-label="vLLM PR #61799">#61799 <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
+        </div>
+        <div class="change">
+          <details>
+            <summary><strong>FastVideo</strong><span>Reuse text features across MiniMax-H3 video seeds</span></summary>
+            <p>When only the seed changes, the prompt stays the same. I added an opt-in CPU cache so a single GPU can reuse text features across a sequence of seeds. Reloading the encoder invalidates the old entries.</p>
+          </details>
+          <a class="more" href="https://github.com/hao-ai-lab/FastVideo/pull/2022" aria-label="FastVideo PR #2022">#2022 <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
+        </div>
+        <div class="change">
+          <details>
+            <summary><strong>Mooncake</strong><span>Make transfer benchmarks work with or without warmup</span></summary>
+            <p>A fixed warmup made it hard to measure the first transfer. The new <code>--warmup_ms</code> option lets you skip it, while preserving the one-second default and keeping warmup out of the reported results.</p>
+          </details>
+          <a class="more" href="https://github.com/kvcache-ai/Mooncake/pull/5698" aria-label="Mooncake PR #5698">#5698 <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div>
+      <h2>Get in touch</h2>
+      <p>I’d love to hear how you handle inference or agent memory.</p>
+      <div class="contacts">
+        <a class="more" href="https://github.com/YaoleWu"><svg aria-hidden="true" class="icon"><use href="icons.svg#github"/></svg>@YaoleWu <svg aria-hidden="true" class="icon"><use href="icons.svg#arrow"/></svg></a>
+        <div class="wechat">WeChat <strong id="wechat">yaole516</strong>
+          <button hidden id="copy" aria-label="Copy WeChat ID" data-success="Copied" data-manual="Selected. Copy manually."><svg aria-hidden="true" class="icon"><use href="icons.svg#copy"/></svg></button>
+          <span id="result" role="status"></span>
+        </div>
+      </div>
+    </div>
+    <a href="#top" class="top" aria-label="Back to top"><svg aria-hidden="true" class="icon"><use href="icons.svg#down"/></svg></a>
+  </footer>
+</body>
+</html>

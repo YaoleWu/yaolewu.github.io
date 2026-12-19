@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wuyaole · 推理系统与智能体工具</title>
+  <meta name="description" content="wuyaole 的个人主页。介绍编程助手工具，以及我在 vLLM、SGLang、FlashInfer、FastVideo 和 Mooncake 的开源贡献。">
+  <link rel="canonical" href="https://yaolewu.github.io/zh/">
+  <link rel="alternate" hreflang="en" href="https://yaolewu.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://yaolewu.github.io/zh/">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yaolewu.github.io/zh/">
+  <meta property="og:title" content="wuyaole · 推理系统与智能体工具">
+  <meta property="og:description" content="wuyaole 的个人主页。介绍编程助手工具，以及我在 vLLM、SGLang、FlashInfer、FastVideo 和 Mooncake 的开源贡献。">
+  <meta property="og:image" content="https://yaolewu.github.io/desk.webp">
+  <meta property="og:image:alt" content="一人一猫，窗外是北京的天际线">
+  <script src="../site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <a href="#top" class="logo" aria-label="wuyaole 首页"><img src="../mark.svg" alt="" width="50" height="40"></a>
+    <nav aria-label="主导航">
+      <a href="#projects">项目</a>
+      <a href="#contributions">开源贡献</a>
+      <a href="#contact">联系</a>
+      <a id="translate" href="../" lang="en" hreflang="en"><svg aria-hidden="true" class="icon"><use href="../icons.svg#globe"/></svg>EN</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="intro">
+      <div>
+        <p class="location"><svg aria-hidden="true" class="icon"><use href="../icons.svg#pin"/></svg> 中国 · 北京 <span aria-hidden="true">/</span> <span id="clock">UTC+8</span></p>
+        <h1>wuyaole<span>.</span></h1>
+        <p class="lead">我做<strong>大模型推理优化</strong>，关注缓存复用和多模态推理。我也为编程助手开发工具，帮它们从代码和对话里找到答案的出处。</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/YaoleWu"><svg aria-hidden="true" class="icon"><use href="../icons.svg#github"/></svg>GitHub <svg aria-hidden="true" class="icon"><use href="../icons.svg#arrow"/></svg></a>
+          <a class="more" href="#projects">查看我的项目 <svg aria-hidden="true" class="icon"><use href="../icons.svg#down"/></svg></a>
+        </div>
+      </div>
+      <img class="portrait" src="../desk.webp" width="1536" height="1024" fetchpriority="high" alt="我坐在电脑前，猫趴在书上熟睡，背后是北京的天际线。">
+    </div>
+
+    <section id="projects" aria-labelledby="project-title">
+      <div class="section-title">
+        <h2 id="project-title">个人项目</h2>
+        <a class="more" href="https://github.com/YaoleWu?tab=repositories&amp;type=source">更多项目 <svg aria-hidden="true" class="icon"><use href="../icons.svg#arrow"/></svg></a>
+      </div>
+      <div class="projects">
+        <a class="project" href="https://github.com/YaoleWu/repository-memory">
+          <svg aria-hidden="true" class="drawing"><use href="../icons.svg#memory"/></svg>
+          <h3>Repository Memory <svg aria-hidden="true" class="icon"><use href="../icons.svg#arrow"/></svg></h3>
+          <p>用命令行或 MCP 检索 Git 仓库。沿着引用，可以回到对应的提交、文件和代码行。</p>
+          <span class="language python">Python</span>
+        </a>
+        <a class="project" href="https://github.com/YaoleWu/dsh-session-search-pro">
+          <svg aria-hidden="true" class="drawing"><use href="../icons.svg#search"/></svg>
+          <h3>Session Search Pro <svg aria-hidden="true" class="icon"><use href="../icons.svg#arrow"/></svg></h3>
+          <p>在 DeepSeek Harness 的当前和历史会话中查找决定，回看当时的讨论和上下文。</p>
+          <span class="language javascript">JavaScript</span>
+        </a>
+        <a class="project" href="https://github.com/YaoleWu/dsh-ops-kit">
+          <svg aria-hidden="true" class="drawing"><use href="../icons.svg#kit"/></svg>
+          <h3>DSH Ops Kit <svg aria-hidden="true" class="icon"><use href="../icons.svg#arrow"/></svg></h3>
+          <p>在 DeepSeek Harness 中规划评测、查找项目记录，发布插件前检查打包配置。</p>
+          <span class="language typescript">TypeScript</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="contributions" aria-labelledby="merged-title">
+      <div class="section-title">
+        <h2 id="merged-title">已合并的贡献</h2>
+        <a class="more" href="https://github.com/search?q=is%3Apr+author%3AYaoleWu+is%3Apublic+is%3Amerged+-user%3AYaoleWu&amp;type=pullrequests">全部已合并 PR <svg aria-hidden="true" class="icon"><use href="../icons.svg#arrow"/></svg></a>
+      </div>
+      <div class="work">
+        <div class="change">
+          <details>
+            <summary><strong>SGLang</strong><span>追踪缓存命中后实际复用的 token 数量</span></summary>
+            <p>存储层命中的前缀可能比 GPU 能接纳的更长。我在调度器接纳预填充请求时增加了 HiCache 追踪事件，可以一起查看命中量、实际复用量和容量限制。</p>
+          </details>
+          <a class="more" href="https://github.com/sgl-project/sglang/pull/54682" aria-label="SGLang PR #54682">#54682 <svg aria-hidden="true" class="icon"><use href="../icons.svg#arrow"/></svg></a>
+        </div>
+        <div class="change">
+          <details>
+            <summary><strong>FlashInfer</strong><span>让不同 GPU 对齐 FP8 调优候选算法</span></summary>
+            <p>同一个 cuBLASLt 算法在不同 GPU 上的描述符字节可能不同。改用公开的配置字段比对后，各个进程可以在计时前确认它们选中了同一个算法。</p>
+          </details>
+          <a class="more" href="https://github.com/flashinfer-ai/flashinfer/pull/10408" aria-label="FlashInfer PR #10408">#10408 <svg aria-hidden="true" class="icon"><use href="../icons.svg#arrow"/></svg></a>
+        </div>
+        <div class="change">
+          <details>
+            <summary><strong>vLLM</strong><span>修正 LLaVA 批量处理图片时的 LoRA 行映射</span></summary>
+            <p>CLIP 在筛选特征前会为每张图片多处理一个分类 token。十张图最终保留 5,760 个向量，但视觉编码器要处理 5,770 行。LoRA 映射现在会计入多出的十行。</p>
+          </details>
+          <a class="more" href="https://github.com/vllm-project/vllm/pull/61799" aria-label="vLLM PR #61799">#61799 <svg aria-hidden="true" class="icon"><use href="../icons.svg#arrow"/></svg></a>
+        </div>
+        <div class="change">
+          <details>
+            <summary><strong>FastVideo</strong><span>MiniMax-H3 换随机种子时复用文本特征</span></summary>
+            <p>用同一段提示词生成多条视频时，变化的只有随机种子。我为单卡场景加入了可选的 CPU 缓存，让多次生成复用文本特征。重新加载编码器后，旧缓存会失效。</p>
+          </details>
+          <a class="more" href="https://github.com/hao-ai-lab/FastVideo/pull/2022" aria-label="FastVideo PR #2022">#2022 <svg aria-hidden="true" class="icon"><use href="../icons.svg#arrow"/></svg></a>
+        </div>
+        <div class="change">
+          <details>
+            <summary><strong>Mooncake</strong><span>让数据传输基准测试可以跳过预热</span></summary>
+            <p>固定预热会让人难以测到首次传输的表现。新增的 <code>--warmup_ms</code> 可以设为 0 来跳过预热，默认仍然预热一秒，预热数据不计入结果。</p>
+          </details>
+          <a class="more" href="https://github.com/kvcache-ai/Mooncake/pull/5698" aria-label="Mooncake PR #5698">#5698 <svg aria-hidden="true" class="icon"><use href="../icons.svg#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div>
+      <h2>联系我</h2>
+      <p>欢迎交流推理优化和智能体记忆，也欢迎分享你遇到的具体问题。</p>
+      <div class="contacts">
+        <a class="more" href="https://github.com/YaoleWu"><svg aria-hidden="true" class="icon"><use href="../icons.svg#github"/></svg>@YaoleWu <svg aria-hidden="true" class="icon"><use href="../icons.svg#arrow"/></svg></a>
+        <div class="wechat">微信 <strong id="wechat">yaole516</strong>
+          <button hidden id="copy" aria-label="复制微信号" data-success="已复制" data-manual="已选中，请手动复制"><svg aria-hidden="true" class="icon"><use href="../icons.svg#copy"/></svg></button>
+          <span id="result" role="status"></span>
+        </div>
+      </div>
+    </div>
+    <a href="#top" class="top" aria-label="回到顶部"><svg aria-hidden="true" class="icon"><use href="../icons.svg#down"/></svg></a>
+  </footer>
+</body>
+</html>
